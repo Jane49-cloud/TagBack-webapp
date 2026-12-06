@@ -1,12 +1,14 @@
 node_modules
 .next
 out
-.env
-.env*.local
 next-env.d.ts
 *.tsbuildinfo
 
-.env*
-!.env.example
 .vercel/
 .DS_Store
+
+# Environment files and templates
+.env
+.env.*
+*.env
+*.env.*
