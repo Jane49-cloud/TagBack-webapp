@@ -117,7 +117,7 @@ function DashboardInner() {
             <ActivateForm plan={me.plan} onActivated={loadAll} />
           </section>
 
-          <section>
+          <section id="messages">
             <h2>
               Messages from finders
               {unread > 0 && <span className="pill">{unread} new</span>}
