@@ -1,5 +1,6 @@
 'use client';
 
+import { LoadingState } from '@/components/LoadingState';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { FormEvent, Suspense, useState } from 'react';
@@ -96,7 +97,7 @@ export default function ResetPasswordPage() {
   return (
     <div style={{ maxWidth: 400, margin: '0 auto' }}>
       <h1>Choose a new password</h1>
-      <Suspense fallback={<p className="muted">Loading...</p>}>
+      <Suspense fallback={<LoadingState label="Loading…" />}>
         <ResetForm />
       </Suspense>
     </div>

@@ -1,5 +1,6 @@
 'use client';
 
+import { LoadingState } from '@/components/LoadingState';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { FormEvent, useEffect, useState } from 'react';
@@ -62,7 +63,7 @@ export default function FinderPage() {
   }
 
   if (loadState === 'loading') {
-    return <p className="muted">Loading...</p>;
+    return <LoadingState label="Loading…" />;
   }
 
   if (loadState === 'missing' || !info) {

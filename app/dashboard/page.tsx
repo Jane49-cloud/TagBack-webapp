@@ -1,5 +1,6 @@
 'use client';
 
+import { LoadingState } from '@/components/LoadingState';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useCallback, useEffect, useState } from 'react';
@@ -19,6 +20,7 @@ function DashboardInner() {
   const checkout = params.get('checkout');
 
   const { me, loading, refresh: refreshMe } = useMe();
+  const [dataPending, setDataPending] = useState(true);
   const [tags, setTags] = useState<Tag[]>([]);
   const [messages, setMessages] = useState<FinderMessage[]>([]);
   const [error, setError] = useState('');
@@ -35,6 +37,8 @@ function DashboardInner() {
       setError('');
     } catch (err) {
       setError(getErrorMessage(err));
+    } finally {
+      setDataPending(false);
     }
   }, []);
 
@@ -62,8 +66,8 @@ function DashboardInner() {
     return () => timers.forEach((t) => clearTimeout(t));
   }, [checkout, loadAll, refreshMe]);
 
-  if (loading || !me) {
-    return <p className="muted">Loading your dashboard...</p>;
+  if (loading || !me || dataPending) {
+    return <LoadingState label="Loading your dashboard…" />;
   }
 
   const unread = messages.filter((m) => !m.read_at).length;
@@ -135,7 +139,7 @@ function DashboardInner() {
 
 export default function DashboardPage() {
   return (
-    <Suspense fallback={<p className="muted">Loading your dashboard...</p>}>
+    <Suspense fallback={<LoadingState label="Loading your dashboard…" />}>
       <DashboardInner />
     </Suspense>
   );

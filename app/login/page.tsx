@@ -1,5 +1,6 @@
 'use client';
 
+import { LoadingState } from '@/components/LoadingState';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { FormEvent, Suspense, useState } from 'react';
@@ -148,7 +149,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<p className="muted">Loading...</p>}>
+    <Suspense fallback={<LoadingState label="Loading…" />}>
       <LoginForm />
     </Suspense>
   );

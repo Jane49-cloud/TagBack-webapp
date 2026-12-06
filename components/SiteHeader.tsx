@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import { api } from '@/lib/api';
@@ -18,7 +19,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="nav-shell">
         <Link href="/" className="brand" aria-label="TagBack home" onClick={() => setMenuOpen(false)}>
-          <span className="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-4.3 7-10V5l-7-3-7 3v6c0 5.7 7 10 7 10Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <Image src="/tagback.svg" width={38} height={38} alt="" />
           <span>TagBack</span>
         </Link>
         <button

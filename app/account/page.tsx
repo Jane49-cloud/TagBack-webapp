@@ -1,5 +1,6 @@
 'use client';
 
+import { LoadingState } from '@/components/LoadingState';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { FormEvent, useEffect, useState } from 'react';
@@ -31,7 +32,7 @@ export default function AccountPage() {
   }, [me]);
 
   if (loading || !me) {
-    return <p className="muted">Loading your account...</p>;
+    return <LoadingState label="Loading your account…" />;
   }
 
   async function saveName(e: FormEvent<HTMLFormElement>) {
