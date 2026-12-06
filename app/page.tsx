@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { AdSlot } from '@/components/AdSlot';
 import { GetStartedLink } from '@/components/GetStartedLink';
 
 export const metadata: Metadata = {
-  title: 'QR Tags for Pets, Kids, Bags and Keys',
+  title: 'A private way to bring lost things home',
   description:
     'Stick a TagBack QR tag on anything valuable. Finders message you privately, and your phone number and email stay hidden.',
 };
@@ -59,25 +60,27 @@ const FAQ = [
 export default function HomePage() {
   return (
     <>
-      <section className="hero">
-        <p className="eyebrow">QR tags for pets, kids, bags, bikes and keys</p>
-        <h1>Every lost thing gets back home.</h1>
-        <p className="lead" style={{ margin: '0 auto' }}>
-          Stick a TagBack QR tag on anything valuable. When a stranger scans it, they can message you
-          privately. Your phone number and email are never shown.
+      <section className="hero hero-visual">
+        <Image className="hero-image" src="/tagback-hero.png" alt="A dog wearing a TagBack style tag while its owner uses her phone in the park" width={1536} height={1024} priority />
+        <div className="hero-copy">
+        <p className="eyebrow">A little peace of mind, wherever life goes</p>
+        <h1>Lost something? Make it easy to find its way back.</h1>
+        <p className="lead">
+          Give the things you care about a private way home. Add a digital QR tag to a pet, bag,
+          backpack or keys. A finder scans it with their camera and sends you a message without seeing
+          your phone number or email.
         </p>
         <div className="hero-actions">
-          <Link className="btn btn-secondary" href="/demo">Try the recovery demo</Link>
           <GetStartedLink />
-          <Link className="btn btn-secondary" href="/pricing">
-            See pricing
-          </Link>
+          <Link className="btn btn-secondary" href="/demo">See how recovery works</Link>
         </div>
-        <p className="muted small">Free plan includes 1 active tag. No app is needed to find your item.</p>
+        <p className="muted small">Start free with 1 active tag. No app or account is needed for the finder.</p>
+        </div>
       </section>
 
       <section className="section">
-        <h2>How it works</h2>
+        <p className="eyebrow">A simpler way to reconnect</p>
+        <h2>From scan to safe return in three steps</h2>
         <div className="grid-3 steps">
           {STEPS.map((step, index) => (
             <div className="card" key={step.title}>
@@ -90,7 +93,8 @@ export default function HomePage() {
       </section>
 
       <section className="section">
-        <h2>Built for the things you cannot afford to lose</h2>
+        <p className="eyebrow">For everyday peace of mind</p>
+        <h2>One account for the things and people you look after</h2>
         <div className="grid-3">
           {USE_CASES.map((item) => (
             <div className="card" key={item.title}>
@@ -98,6 +102,15 @@ export default function HomePage() {
               <span className="muted">{item.text}</span>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="section reassurance">
+        <div className="card card-featured">
+          <p className="eyebrow">Designed around privacy</p>
+          <h2>A helpful finder never needs your personal details.</h2>
+          <p className="muted">TagBack routes the conversation through a private message page. You decide what to share and when.</p>
+          <Link href="/privacy">Explore how privacy works</Link>
         </div>
       </section>
 
@@ -114,23 +127,30 @@ export default function HomePage() {
       </section>
 
       <section className="section">
-        <h2>Simple pricing</h2>
+        <p className="eyebrow">Start small. Add more when you need them.</p>
+        <h2>Try one tag free, then choose what fits</h2>
         <div className="grid-3">
           <div className="card">
             <strong>Free</strong>
             <span className="price">$0</span>
-            <span className="muted">1 active tag, with ads</span>
+            <span className="muted">One active digital tag to get started</span>
           </div>
           <div className="card card-featured">
             <strong>Premium</strong>
             <span className="price">$4.99/mo</span>
-            <span className="muted">Unlimited tags, no ads, and instant alerts</span>
+            <span className="muted">More active tags, a quieter experience, and faster alerts</span>
           </div>
           
         </div>
         <p>
           <Link href="/pricing">See full pricing</Link>
         </p>
+      </section>
+
+      <section className="section closing-cta">
+        <h2>Give the things you love a way back.</h2>
+        <p className="lead">Create your first digital tag in minutes. A finder can scan it with any phone camera.</p>
+        <GetStartedLink />
       </section>
 
       <section className="section faq">
