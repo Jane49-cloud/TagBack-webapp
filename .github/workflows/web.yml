@@ -1,0 +1,24 @@
+name: Web verification
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npm run typecheck
+      - name: Smoke check the production demo
+        run: |
+          npm start > /tmp/tagback-next.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          curl --fail --retry 15 --retry-connrefused --retry-delay 1 http://localhost:3000/demo -o /tmp/demo.html
+          grep -q 'Preview a finder' /tmp/demo.html

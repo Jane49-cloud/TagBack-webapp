@@ -1,0 +1,2 @@
+# After AdSense approval, add your publisher line below, for example:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
