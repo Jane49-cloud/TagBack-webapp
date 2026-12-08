@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { AdSlot } from '@/components/AdSlot';
@@ -13,26 +14,40 @@ export const metadata: Metadata = {
 const STEPS = [
   {
     title: 'Attach',
+    icon: 'tag',
     text: 'Put a tag on your dog collar, your child backpack, a suitcase, or your keys.',
   },
   {
     title: 'Get found',
+    icon: 'scan',
     text: 'A stranger scans the QR code with any phone camera. No app download is needed.',
   },
   {
     title: 'Get alerted',
+    icon: 'message',
     text: 'You receive the message by email, push notification, and in your dashboard.',
   },
 ];
 
 const USE_CASES = [
-  { title: 'Pets', text: 'Dogs and cats that slip out the door or wander off on a walk.' },
-  { title: 'Kids', text: 'Backpacks and jackets at camps, theme parks, and school trips.' },
-  { title: 'Older family', text: 'Care notes and a quick way for finders to call family.' },
-  { title: 'Luggage', text: 'Bags with no home address printed on the tag.' },
-  { title: 'Bikes', text: 'A way for finders to return a bike without leaving your number.' },
-  { title: 'Keys', text: 'Find a key set and return it quickly, without exposing your address.' },
+  { title: 'Pets', icon: 'paw', text: 'A simple path back when a curious dog or cat wanders.' },
+  { title: 'Backpacks', icon: 'bag', text: 'Help a school bag find its way back after a busy day.' },
+  { title: 'Travel bags', icon: 'case', text: 'Make a suitcase returnable without printing your home address.' },
+  { title: 'Everyday carry', icon: 'key', text: 'Give keys, bikes, and the things you take everywhere a private link home.' },
 ];
+
+function LineIcon({ name }: { name: string }) {
+  const drawings: Record<string, ReactNode> = {
+    tag: <><path d="M5 7.5 12.5 4l7.5 7.5-8.5 8.5L4 12.5z"/><circle cx="8.3" cy="8.3" r="1"/><path d="m10 14 2-2 2 2-2 2z"/></>,
+    scan: <><path d="M8 4H5a1 1 0 0 0-1 1v3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M4 16v3a1 1 0 0 0 1 1h3M7 12h10"/><path d="M9 9v6m6-6v6"/></>,
+    message: <><path d="M5 5.5h14v11H10l-5 3z"/><path d="M8 9.5h8M8 13h5"/></>,
+    paw: <><ellipse cx="12" cy="15.5" rx="5" ry="4"/><ellipse cx="6.5" cy="9" rx="1.7" ry="2.2"/><ellipse cx="10.2" cy="6.8" rx="1.6" ry="2"/><ellipse cx="14.3" cy="6.8" rx="1.6" ry="2"/><ellipse cx="17.7" cy="9" rx="1.7" ry="2.2"/></>,
+    bag: <><path d="M5 8h14l1 12H4z"/><path d="M9 8V6a3 3 0 0 1 6 0v2m-3 4v3"/></>,
+    case: <><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2M4 12h16M9 12v2m6-2v2"/></>,
+    key: <><circle cx="8" cy="14" r="4"/><path d="m11 11 8-7m-2 2 2 2m-5 1 2 2"/></>,
+  };
+  return <svg className="feature-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">{drawings[name] ?? drawings.tag}</svg>;
+}
 
 const FAQ = [
   {
@@ -61,9 +76,9 @@ export default function HomePage() {
   return (
     <>
       <section className="hero hero-visual">
-        <Image className="hero-image" src="/tagback-hero.png" alt="A dog wearing a TagBack style tag while its owner uses her phone in the park" width={1536} height={1024} priority />
+        <Image className="hero-image" src="/tagback-hero-illustration.png" alt="A woman reunited with her dog in a park, with a phone, travel bag and QR tag" width={1536} height={1024} priority />
         <div className="hero-copy">
-        <p className="eyebrow">A little peace of mind, wherever life goes</p>
+        <p className="eyebrow"><span className="eyebrow-dot"/> A little peace of mind, wherever life goes</p>
         <h1>Lost something? Make it easy to find its way back.</h1>
         <p className="lead">
           Give the things you care about a private way home. Add a digital QR tag to a pet, bag,
@@ -76,6 +91,12 @@ export default function HomePage() {
         </div>
         <p className="muted small">Start free with 1 active tag. No app or account is needed for the finder.</p>
         </div>
+        <div className="finder-preview" aria-label="Preview of a private TagBack finder page">
+          <div className="finder-preview-top"><span className="preview-brand"><Image src="/tagback.svg" width={23} height={23} alt=""/> TagBack</span><span className="preview-secure"><span/>Private page</span></div>
+          <div className="preview-tag"><LineIcon name="paw"/><div><strong>Buddy</strong><span>Family pet · QR tag</span></div><span className="preview-online"/></div>
+          <div className="preview-message"><span>FINDER MESSAGE</span><p>“I found Buddy near the park entrance. He’s safe with me.”</p></div>
+          <div className="preview-reply"><LineIcon name="message"/> Your contact details stay private.</div>
+        </div>
       </section>
 
       <section className="section">
@@ -83,8 +104,9 @@ export default function HomePage() {
         <h2>From scan to safe return in three steps</h2>
         <div className="grid-3 steps">
           {STEPS.map((step, index) => (
-            <div className="card" key={step.title}>
-              <span className="step-number">{index + 1}</span>
+            <div className="card step-card" key={step.title}>
+              <span className="step-number">0{index + 1}</span>
+              <span className="feature-icon-tile"><LineIcon name={step.icon}/></span>
               <strong>{step.title}</strong>
               <span className="muted">{step.text}</span>
             </div>
@@ -97,7 +119,8 @@ export default function HomePage() {
         <h2>One account for the things and people you look after</h2>
         <div className="grid-3">
           {USE_CASES.map((item) => (
-            <div className="card" key={item.title}>
+            <div className="card use-case-card" key={item.title}>
+              <span className="feature-icon-tile"><LineIcon name={item.icon}/></span>
               <strong>{item.title}</strong>
               <span className="muted">{item.text}</span>
             </div>
@@ -111,18 +134,6 @@ export default function HomePage() {
           <h2>A helpful finder never needs your personal details.</h2>
           <p className="muted">TagBack routes the conversation through a private message page. You decide what to share and when.</p>
           <Link href="/privacy">Explore how privacy works</Link>
-        </div>
-      </section>
-
-      <section className="section">
-        <h2>Privacy first</h2>
-        <div className="card">
-          <ul className="list">
-            <li>Your email and phone number are never shown to finders.</li>
-            <li>Care and medical notes are encrypted, and shown only when LOST mode is on.</li>
-            <li>Finder pages never show ads.</li>
-            <li>You can delete your account and all personal data at any time.</li>
-          </ul>
         </div>
       </section>
 

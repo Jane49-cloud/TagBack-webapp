@@ -11,10 +11,6 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Use the npm release verified with this lockfile
-        run: npm install --global npm@11.9.0
-      - name: Normalize platform optional package records
-        run: npm install --package-lock-only --include=optional --ignore-scripts --no-audit --no-fund
       - run: npm ci
       - run: npm run lint
       - run: npm run build
