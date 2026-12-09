@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '@/lib/api';
 import { useMe } from '@/lib/useMe';
@@ -10,7 +11,7 @@ import type { FinderMessage } from '@/lib/types';
 type DrawerIconName = 'guide' | 'pricing' | 'home' | 'messages' | 'account' | 'logout';
 
 function DrawerIcon({ name }: { name: DrawerIconName }) {
-  const paths: Record<DrawerIconName, React.ReactNode> = {
+  const paths: Record<DrawerIconName, ReactNode> = {
     guide: <><path d="M5 4.5h10.5A2.5 2.5 0 0 1 18 7v13H7a2 2 0 0 1-2-2z"/><path d="M5 16h13M8.5 8h6M8.5 11h6"/><path d="M18 7h1a1 1 0 0 1 1 1v11h-2"/></>,
     pricing: <><path d="m12 3 8 5-8 13L4 8z"/><path d="M4 8h16M12 3l-2 5 2 13 2-13z"/></>,
     home: <><path d="m3.5 10 8.5-7 8.5 7v10a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/></>,

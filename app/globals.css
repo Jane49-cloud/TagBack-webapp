@@ -339,7 +339,8 @@ code {
     font-size:16px;
   }
   .nav-links a:not(.btn):hover, .nav-logout:hover { background:#192542; border-color:var(--border); }
-  .drawer-icon { display:grid; place-items:center; width:34px;height:34px; flex:0 0 34px; border-radius:11px; background:#17392f;color:var(--primary);font-size:19px; }
+  .drawer-icon { display:grid; place-items:center; width:38px;height:38px; flex:0 0 38px; border:1px solid #285a45; border-radius:12px; background:#17392f;color:var(--primary); }
+  .drawer-icon svg { display:block;width:19px;height:19px; }
   .nav-login { margin-top:auto; min-height:48px; }
   .nav-scrim { position:fixed;inset:0;z-index:30;border:0;background:rgb(3 8 20 / 66%);backdrop-filter:blur(3px); }
 }
@@ -1184,6 +1185,7 @@ body{font-family:Carlito,system-ui,sans-serif;font-size:1.075rem}
 .preview-reply .feature-icon { width:16px;height:16px;color:#73eba0; }
 .feature-icon-tile { display:grid;place-items:center;width:48px;height:48px;margin-bottom:8px;border:1px solid #295a46;border-radius:16px;background:#142e29;color:#73eba0;transition:transform 180ms ease, background 180ms ease; }
 .feature-icon { width:24px;height:24px;flex:none; }
+.message-empty-icon svg { display:block;width:25px;height:25px; }
 .step-card,.use-case-card { min-height:220px;padding:24px;gap:10px; }
 .step-card:hover .feature-icon-tile,.use-case-card:hover .feature-icon-tile { transform:translateY(-3px) rotate(-4deg);background:#1a3a33; }
 .step-card .step-number { position:absolute;top:18px;right:20px;font-size:12px;letter-spacing:.12em; }
