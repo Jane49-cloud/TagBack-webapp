@@ -17,6 +17,14 @@ Open `out/Homuway.html` in a browser. Name the backpack, turn on Lost Mode, play
 
 Run `npm run dev` and open [the walkthrough](http://localhost:3000/demo). Without a configured API the home page points to the demo. The demo simulates the exchange on one device. It does not issue a live tag, save a message or send an alert.
 
+## Deploy on Vercel
+
+Import the web repository as a Next.js project. Use its root directory or select `web` in a combined checkout. Keep Vercel system environment variables enabled. Production defaults to the proxy path `/api`, forwarding customer requests to `https://backend-kappa-seven-82.vercel.app`. The stable production hostname supplies finder QR links and sitemap URLs. Leave the frontend API and site URL variables unset for these defaults. Remove any localhost overrides from the Vercel dashboard.
+
+Set the backend project's `PUBLIC_WEB_URL` and `CORS_ORIGINS` to the exact production website origin including HTTPS without a trailing slash. Preserve existing authorized admin origins in the comma-separated CORS list. Leave `COOKIE_DOMAIN` unset and redeploy the backend. Verify login and an actual QR scan before sharing the production URL.
+
+Unconfigured previews use the interactive demo. To connect a separate preview API, set `NEXT_PUBLIC_API_URL=/api`, `HOMUWAY_API_ORIGIN` to that API's HTTPS origin, and `NEXT_PUBLIC_SITE_URL` to the approved preview origin in the preview environment. Allow that origin on the preview backend.
+
 ## Connected product
 
 The account dashboard and live finder pages require the separately hosted API. Set `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_CONTACT_EMAIL` in a local environment file before building. Configure the exact frontend origin on the API. Use an HTTPS site reachable from both devices for QR scans. Leave `NEXT_PUBLIC_COMMERCE` unset for the submission.

@@ -1,0 +1,11 @@
+.env
+.env.*
+*.env
+*.env.*
+.next/
+.next-dev/
+out/
+node_modules/
+*.tsbuildinfo
+*.log
+railway.json

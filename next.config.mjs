@@ -1,17 +1,32 @@
 import { PHASE_DEVELOPMENT_SERVER } from 'next/constants.js';
 
+const production = process.env.VERCEL_ENV === 'production';
+const apiUrl = process.env.NEXT_PUBLIC_API_URL?.trim().replace(/\/+$/, '') ||
+  (production ? '/api' : '');
+const apiOrigin = process.env.HOMUWAY_API_ORIGIN?.trim() ||
+  'https://backend-kappa-seven-82.vercel.app';
+const host = (production && process.env.VERCEL_PROJECT_PRODUCTION_URL) || process.env.VERCEL_URL;
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, '') ||
+  (host ? 'https://' + host : 'http://localhost:3000');
+
+if (production && (!siteUrl.startsWith('https://') || new URL(siteUrl).origin !== siteUrl)) {
+  throw new Error('Set NEXT_PUBLIC_SITE_URL to the HTTPS origin of the frontend.');
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = (phase) => ({
   // Keep dev output separate so a production build cannot invalidate a running dev server.
   distDir: phase === PHASE_DEVELOPMENT_SERVER ? '.next-dev' : '.next',
+  // Use the same resolved values in client code, redirects and static QR metadata.
+  env: { NEXT_PUBLIC_API_URL: apiUrl, NEXT_PUBLIC_SITE_URL: siteUrl },
   reactStrictMode: true,
   poweredByHeader: false,
   async rewrites() {
-    if (process.env.NEXT_PUBLIC_API_URL?.trim() !== '/api') return [];
-    const upstream = new URL(process.env.HOMUWAY_API_ORIGIN || '');
+    if (apiUrl !== '/api') return [];
+    const upstream = new URL(apiOrigin);
     if (upstream.protocol !== 'https:' || upstream.username || upstream.password ||
         upstream.pathname !== '/' || upstream.search || upstream.hash ||
-        upstream.origin === process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '')) {
+        upstream.origin === siteUrl) {
       throw new Error('HOMUWAY_API_ORIGIN must be the separate HTTPS API origin');
     }
     return ['auth', 'tags', 'public'].map(prefix => ({
@@ -20,7 +35,7 @@ const nextConfig = (phase) => ({
     }));
   },
   async redirects() {
-    if (process.env.NEXT_PUBLIC_API_URL?.trim()) return [];
+    if (apiUrl) return [];
     return ['/dashboard', '/account', '/login', '/forgot-password', '/reset-password'].map(source => ({
       source, destination: '/demo', permanent: false,
     }));

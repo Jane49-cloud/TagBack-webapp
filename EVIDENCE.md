@@ -60,3 +60,7 @@ Codex used repository search for navigation and configuration questions, compile
 ## Review boundaries
 
 The illustrated video describes the scenario. The offline release is a simulation. A hosted CI result, live deployment and two-device recording are separate evidence and have not been verified here. The submission includes no claim of a live payment or ad integration.
+
+## Vercel frontend preparation
+
+Production forwards account, tag and finder requests through the website so that browser sessions use the website origin. Preview builds default to the demo to keep them separate from production data. Three new tests check production rewrites, preview isolation and local configuration. All ten web tests passed. A local production build with simulated Vercel variables confirmed the connected homepage, stable site origin and route manifest. Live API connectivity and the hosted deployment remain unverified.
