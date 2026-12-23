@@ -1,6 +1,7 @@
 'use client';
 
-import { LoadingState } from '@/components/LoadingState';
+import { commerceEnabled } from '@/lib/config';
+import { AccountUnavailable, LoadingState } from '@/components/LoadingState';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useCallback, useEffect, useState } from 'react';
@@ -19,7 +20,7 @@ function DashboardInner() {
   const params = useSearchParams();
   const checkout = params.get('checkout');
 
-  const { me, loading, refresh: refreshMe } = useMe();
+  const { me, loading, unavailable, refresh: refreshMe } = useMe();
   const [dataPending, setDataPending] = useState(true);
   const [tags, setTags] = useState<Tag[]>([]);
   const [messages, setMessages] = useState<FinderMessage[]>([]);
@@ -44,16 +45,23 @@ function DashboardInner() {
 
   // Redirect logged-out visitors, then load data
   useEffect(() => {
-    if (!loading && !me) {
+    if (!loading && !me && !unavailable) {
       router.replace('/login?next=/dashboard');
       return;
     }
-    if (me) void loadAll();
-  }, [loading, me, router, loadAll]);
+    if (!me) return;
+    void loadAll();
+    window.addEventListener('drawer-read', loadAll);
+    window.addEventListener('focus', loadAll);
+    return () => {
+      window.removeEventListener('drawer-read', loadAll);
+      window.removeEventListener('focus', loadAll);
+    };
+  }, [loading, unavailable, me, router, loadAll]);
 
   // After Stripe Checkout, the webhook may take a few seconds. Refresh a few times.
   useEffect(() => {
-    if (!checkout) return;
+    if (!commerceEnabled || !checkout) return;
     let timers: ReturnType<typeof setTimeout>[] = [];
 
     if (checkout === 'canceled') {
@@ -66,6 +74,7 @@ function DashboardInner() {
     return () => timers.forEach((t) => clearTimeout(t));
   }, [checkout, loadAll, refreshMe]);
 
+  if (unavailable && !me) return <AccountUnavailable />;
   if (loading || !me || dataPending) {
     return <LoadingState label="Loading your dashboard…" />;
   }
@@ -76,9 +85,9 @@ function DashboardInner() {
     <div>
       <div className="page-head">
         <div>
-          <h1>My TagBack</h1>
+          <h1>My Homuway</h1>
           <p className="muted">
-            Signed in as {me.email} · {planLabel(me.plan)} plan
+            Signed in as {me.email}{commerceEnabled && ` · ${planLabel(me.plan)} plan`}
           </p>
         </div>
         <Link className="btn btn-secondary" href="/account">
@@ -89,7 +98,7 @@ function DashboardInner() {
       {notice && <div className="banner banner-success">{notice}</div>}
       {error && <div className="banner banner-error">{error}</div>}
 
-      <div className="dash-grid">
+      <div className={commerceEnabled ? 'dash-grid' : 'recovery-dashboard'}>
         <div className="stack">
           <section>
             <h2>Your tags ({tags.length})</h2>
@@ -112,10 +121,10 @@ function DashboardInner() {
             </div>
           </section>
 
-          <section className="activation-section">
+          {(me.plan === 'premium' || !tags.some(tag => tag.status === 'active' || tag.status === 'lost')) && <section className="activation-section">
             <h2>Create a digital tag</h2>
             <ActivateForm plan={me.plan} onActivated={loadAll} />
-          </section>
+          </section>}
 
           <section id="messages">
             <h2>
@@ -128,10 +137,10 @@ function DashboardInner() {
 
         </div>
 
-        <aside className="dash-side">
-          <BillingPanel me={me} onError={setError} />
+        {commerceEnabled && <aside className="dash-side">
+          {commerceEnabled && <BillingPanel me={me} onError={setError} />}
           <AdSlot show={me.plan === 'free'} />
-        </aside>
+        </aside>}
       </div>
     </div>
   );

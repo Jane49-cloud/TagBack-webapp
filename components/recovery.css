@@ -1,0 +1,34 @@
+.journey {width:min(960px,100%);margin:clamp(12px,5vh,72px) auto;display:grid;grid-template-columns:42% 1fr;border:1px solid #354569;border-radius:30px;overflow:hidden;background:#101933;color:#f6f8ff;box-shadow:0 22px 70px #03071366;font:16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+.journey * {box-sizing:border-box}
+.journey-scene,.journey-copy {display:flex;flex-direction:column;justify-content:center;min-width:0;gap:20px;padding:clamp(24px,4vw,54px)}
+.journey-scene {align-items:center;text-align:center;background:radial-gradient(ellipse at 40% 30%,#254c66,transparent 70%),linear-gradient(145deg,#142b48,#171e48)}
+.journey-kicker,.journey-status {font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:#89f0ba}
+.journey-orbit {display:grid;place-items:center;width:min(70%,206px);aspect-ratio:1;margin:22px auto;border-radius:50%;box-shadow:0 0 0 1px #9eeffe40,0 0 0 20px #9eeffe0a,0 0 0 42px #9eeffe05}
+.journey-orbit svg {width:65%;height:65%;padding:15%;background:linear-gradient(140deg,#b6ffde,#62dea3);color:#0a2537;border-radius:30%;transform:rotate(-9deg);box-shadow:0 7px #379b83,0 24px 32px #03072166}
+.journey-scene strong {font-size:24px;letter-spacing:-.04em}
+.journey-status {background:#071528a6;border-radius:24px;padding:6px 14px}
+.journey-track {display:flex;gap:6px}
+.journey-track i {height:4px;background:#334366;border-radius:4px;flex:1}
+.journey-track i[data-on=true] {background:#72e6a5}
+.journey-copy h1 {font-size:clamp(28px,3vw,40px);line-height:1.08;letter-spacing:-.045em;margin:12px 0;color:white}
+.journey-copy p,.journey-copy small {color:#c1cbe4;margin:0}
+.journey-copy label {font-weight:650;font-size:14px}
+.journey-copy input,.journey-copy textarea,.journey-copy blockquote {width:100%;padding:14px 16px;border-radius:14px;border:1px solid #485981;background:#080e21;color:white;font:400 16px/1.45 system-ui;display:block;margin:8px 0 0;resize:vertical}
+.journey-copy blockquote {border-left:4px solid #72e6a5;white-space:pre-wrap}
+.journey-copy button,.journey-copy small {display:flex;align-items:center;justify-content:center;gap:9px}
+.journey-copy button {padding:15px;border:0;background:#72e6a5;color:#071627;font:700 16px system-ui;border-radius:14px;cursor:pointer}
+.journey-copy button:hover {background:#abf7cb}
+.journey-copy button:disabled {opacity:.5;cursor:default}
+.journey-copy :focus-visible {outline:3px solid #b9c7ff;outline-offset:3px}
+.journey-copy small {font-size:13px}
+.journey-copy svg {flex-shrink:0}
+@media(max-width:700px){
+.journey {grid-template-columns:1fr;margin:10px auto;border-radius:22px}
+.journey-scene {display:grid;grid-template-columns:60px minmax(0,1fr);text-align:left;gap:4px 18px;padding:18px 24px}
+.journey-scene .journey-kicker {display:none}
+.journey-orbit {grid-row:1/3;width:60px;margin:0;box-shadow:none}
+.journey-orbit svg {width:90%;height:90%}
+.journey-scene strong {font-size:20px}
+.journey-status {justify-self:start;font-size:10px;padding:4px 9px}
+.journey-copy {padding:22px;gap:16px}
+}

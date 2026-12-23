@@ -61,7 +61,7 @@ export const GUIDES: Guide[] = [
       {
         heading: 'What the tag does and does not do',
         paragraphs: [
-          'A TagBack tag is a communication tool. It lets a finder message the family and, when LOST mode is on, shows the care notes you saved.',
+          'A Homuway tag is a communication tool. It lets a finder message the family and, when LOST mode is on, shows the care notes you saved.',
           'It does not replace a medical ID bracelet, emergency care, or a professional care plan. In an emergency, call your local emergency number first.',
         ],
       },

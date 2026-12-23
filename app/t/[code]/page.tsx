@@ -1,5 +1,6 @@
 'use client';
 
+import { demoOnly } from '@/lib/config';
 import { LoadingState } from '@/components/LoadingState';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
@@ -7,7 +8,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import { ApiError, api, getErrorMessage } from '@/lib/api';
 import type { PublicTag } from '@/lib/types';
 
-type LoadState = 'loading' | 'ready' | 'missing';
+type LoadState = 'loading' | 'ready' | 'missing' | 'offline';
 
 export default function FinderPage() {
   const { code } = useParams<{ code: string }>();
@@ -22,6 +23,7 @@ export default function FinderPage() {
   const [error, setError] = useState('');
 
   useEffect(() => {
+    if (demoOnly) return;
     let active = true;
     api<PublicTag>(`/public/tags/${safeCode}`, { anonymous: true })
       .then((data) => {
@@ -29,8 +31,8 @@ export default function FinderPage() {
         setInfo(data);
         setLoadState('ready');
       })
-      .catch(() => {
-        if (active) setLoadState('missing');
+      .catch(err => {
+        if (active) setLoadState(err instanceof ApiError && err.status === 404 ? 'missing' : 'offline');
       });
     return () => {
       active = false;
@@ -62,8 +64,18 @@ export default function FinderPage() {
     }
   }
 
+  if (demoOnly) return <section className="finder"><h1>This is the demo site</h1>
+    <p>Real tags require a connected account. You can try a sample recovery here.</p>
+    <Link href="/demo" className="btn">Try the demo</Link></section>;
+
   if (loadState === 'loading') {
     return <LoadingState label="Loading…" />;
+  }
+
+  if (loadState === 'offline') {
+    return <div className="center-page"><h1>We couldn’t reach this tag</h1>
+      <p>Check your connection and try again.</p>
+      <button className="btn" onClick={() => window.location.reload()}>Try again</button></div>;
   }
 
   if (loadState === 'missing' || !info) {
@@ -73,7 +85,7 @@ export default function FinderPage() {
         <p className="muted">
           The code may be wrong, or the owner has not activated it yet.
         </p>
-        <Link href="/">What is TagBack?</Link>
+        <Link href="/">What is Homuway?</Link>
       </div>
     );
   }
@@ -102,12 +114,12 @@ export default function FinderPage() {
 
       {sent ? (
         <div className="banner banner-success">
-          <strong>Thank you!</strong> The owner has been notified.
+          <strong>Thank you!</strong> Your message is in the owner’s inbox.
         </div>
       ) : (
         <form className="card stack" onSubmit={send}>
           <strong>Let the owner know where you found it</strong>
-          <textarea
+          <label className="field">Message<textarea
             className="input"
             rows={4}
             required
@@ -117,15 +129,17 @@ export default function FinderPage() {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
           />
-          <input
+          </label>
+          <label className="field">Your phone or email (optional)<input
             className="input"
             maxLength={120}
-            placeholder="Your phone or email (optional, shared only with the owner)"
+            placeholder="Shared with the owner"
             value={contact}
             onChange={(e) => setContact(e.target.value)}
           />
+          </label>
           {error && <p className="error">{error}</p>}
-          <button className="btn" type="submit" disabled={sending}>
+          <button className="btn" type="submit" disabled={sending || message.trim().length < 2}>
             {sending ? 'Sending...' : 'Send message'}
           </button>
         </form>
@@ -136,7 +150,7 @@ export default function FinderPage() {
         shown here.
       </p>
       <p className="small">
-        Want a tag like this? <Link href="/">Get your own TagBack</Link>
+        Want a tag like this? <Link href="/">Get your own Homuway</Link>
       </p>
     </div>
   );

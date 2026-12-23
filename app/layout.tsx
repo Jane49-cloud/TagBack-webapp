@@ -7,13 +7,13 @@ import { SITE_URL } from '@/lib/config';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'TagBack | Every lost thing gets back home',
-    template: '%s | TagBack',
+    default: 'Homuway | Give what matters a way home',
+    template: '%s | Homuway',
   },
   description:
     'QR tags for pets, kids, bags, bikes and keys. Finders message you privately. Your phone number and email are never shown.',
   openGraph: {
-    siteName: 'TagBack',
+    siteName: 'Homuway',
     type: 'website',
   },
 };

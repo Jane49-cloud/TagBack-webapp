@@ -1,6 +1,7 @@
 'use client';
 
-import { LoadingState } from '@/components/LoadingState';
+import { commerceEnabled } from '@/lib/config';
+import { AccountUnavailable, LoadingState } from '@/components/LoadingState';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { FormEvent, useEffect, useState } from 'react';
@@ -12,7 +13,7 @@ import { formatDate, planLabel } from '@/lib/utils';
 
 export default function AccountPage() {
   const router = useRouter();
-  const { me, loading, refresh } = useMe();
+  const { me, loading, unavailable, refresh } = useMe();
 
   const [name, setName] = useState('');
   const [notice, setNotice] = useState('');
@@ -24,13 +25,14 @@ export default function AccountPage() {
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    if (!loading && !me) router.replace('/login?next=/account');
-  }, [loading, me, router]);
+    if (!loading && !me && !unavailable) router.replace('/login?next=/account');
+  }, [loading, unavailable, me, router]);
 
   useEffect(() => {
     if (me) setName(me.name ?? '');
   }, [me]);
 
+  if (unavailable && !me) return <AccountUnavailable />;
   if (loading || !me) {
     return <LoadingState label="Loading your account…" />;
   }
@@ -100,7 +102,7 @@ export default function AccountPage() {
         </form>
       </section>
 
-      <section>
+      {commerceEnabled && <section>
         <h2>Plan and billing</h2>
         <div className="card stack">
           <p>
@@ -118,15 +120,13 @@ export default function AccountPage() {
             </p>
           )}
         </div>
-      </section>
+      </section>}
 
       <section>
         <h2>Privacy and data</h2>
         <div className="card stack">
           <p className="muted">
-            Read how we handle your data in the <Link href="/privacy">Privacy Policy</Link>. To request a
-            copy of your data, email{' '}
-            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+            Read how we handle your data in the <Link href="/privacy">Privacy Policy</Link>. {CONTACT_EMAIL && <>To request a copy, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</>}
           </p>
         </div>
       </section>
@@ -135,13 +135,12 @@ export default function AccountPage() {
         <h2 style={{ color: 'var(--danger)' }}>Delete account</h2>
         <form className="card stack" style={{ borderColor: '#fca5a5' }} onSubmit={deleteAccount}>
           <p className="muted small">
-            Deleting your account disables all your tags, permanently erases your care notes, and
-            cancels any website subscription. This cannot be undone.
+            Deleting your account disables all your tags and permanently erases your care notes. This cannot be undone.
           </p>
-          <p className="muted small">
+          {commerceEnabled && <p className="muted small">
             If you subscribed in the mobile app, cancel through Google Play or the App Store first.
             Account deletion does not stop store billing.
-          </p>
+          </p>}
           <label className="field">
             Current password
             <input

@@ -1,25 +1,36 @@
-# TagBack
-A finder should be able to return a backpack without seeing the owner's email or phone number. TagBack gives the owner a downloadable QR tag and the finder a private message form. Free accounts can create one active tag. Premium allows more.
+# Homuway · One scan closer to home
 
-## Run the public frontend
-Use Node 22 and run these commands from the repository root.
+A luggage label can help a stranger return your bag, but writing a phone number on it exposes that number to everyone who passes by. Homuway puts a QR code on the label instead. A finder can send the owner a private message from their browser.
+
+## Try it in one minute
+
+Open **Homuway.html** in the release package or build it locally with Node 22.
 
 ```sh
 npm ci
-npm run dev
+npm run demo:build
 ```
 
-Open [the recovery walkthrough](http://localhost:3000/demo). Name a belonging, preview the finder’s scan, send a sample message, and read it as the owner. This standalone demo simulates both roles in browser memory. It requires no credentials.
+Open `out/Homuway.html` in a browser. Name the backpack, turn on Lost Mode, play the finder and send a sample message. Switch back to the owner, read the message and mark the bag recovered. Start again to reset. Everything runs in memory without a login, API, payment or network connection.
 
-## Try the connected product
-The dashboard, authentication, billing and real finder messages require a separately hosted TagBack API. Set NEXT_PUBLIC_API_URL and NEXT_PUBLIC_SITE_URL in .env.local before building. Use the exact frontend origin in the API's CORS configuration. Set the public site URL to an HTTPS address accessible from both phones.
+## Run the website
 
-1. Sign in on the owner’s device. Create a digital tag called Blue backpack and download its QR.
-2. Scan the displayed or printed QR with a second phone. The finder page opens without an account. Check that it shows no owner email or phone.
-3. Send “I found your bag at reception.” Refresh the owner's dashboard and check the inbox and unread count.
-4. Mark the message read. Enable lost mode, rescan and check that saved care notes appear only while the tag is lost.
+Run `npm run dev` and open [the walkthrough](http://localhost:3000/demo). Without a configured API the home page points to the demo. The demo simulates the exchange on one device. It does not issue a live tag, save a message or send an alert.
 
-## Review the build
-Run `npm run lint`, `npm run build` and `npm run typecheck`. GitHub Actions runs these checks and smoke checks the built demo on pushes and pull requests. For hosting, use this folder as the Next.js project root. The standalone demo works without an API deployment.
+## Connected product
 
-[Codex Evidence Pack](EVIDENCE.md) · [Contributor instructions](AGENTS.md)
+The account dashboard and live finder pages require the separately hosted API. Set `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_CONTACT_EMAIL` in a local environment file before building. Configure the exact frontend origin on the API. Use an HTTPS site reachable from both devices for QR scans. Leave `NEXT_PUBLIC_COMMERCE` unset for the submission.
+
+1. Use a disposable account and create a tag named Blue backpack. Download the QR. Keep the account signed in.
+2. Scan the code with another phone. Confirm there is no login prompt, owner phone number, email or advertising.
+3. Add a fictional care note, turn on Lost Mode and rescan. Send “Your bag is at the station desk.”
+4. Check the owner's inbox and unread badge. Mark the message read, then mark the tag recovered.
+5. Rescan the same code. Confirm that the lost banner and care note are gone.
+
+## Engineering checks
+
+Run `npm test`, `npm run lint`, `npm run build`, `npm run typecheck`, `npm run demo:build`, `npx playwright install chromium` and `npm run demo:test`. The workflow also starts the production server and checks the demo route. It publishes the offline HTML and captures screenshots at four viewport widths.
+
+The public project covers the customer frontend. Subscription billing and ads are deferred. The demo can be repeated without a paid account.
+
+[Evidence pack](EVIDENCE.md) · [Contributor guide](AGENTS.md) · [Asset credits](ASSET-CREDITS.md)

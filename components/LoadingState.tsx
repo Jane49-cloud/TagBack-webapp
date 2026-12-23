@@ -33,3 +33,11 @@ export function LoadingState({ label }: { label: string }) {
     </section>
   );
 }
+
+export function AccountUnavailable() {
+  return <section className="center-page" role="alert">
+    <h1>We couldn’t check your account</h1>
+    <p className="muted">Check your connection and try again.</p>
+    <button className="btn" type="button" onClick={() => window.location.reload()}>Try again</button>
+  </section>;
+}

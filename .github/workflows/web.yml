@@ -12,6 +12,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm test
       - run: npm run lint
       - run: npm run build
       - run: npm run typecheck
@@ -21,4 +22,18 @@ jobs:
           pid=$!
           trap 'kill "$pid" || true' EXIT
           curl --fail --retry 15 --retry-connrefused --retry-delay 1 http://localhost:3000/demo -o /tmp/demo.html
-          grep -q 'Preview a finder' /tmp/demo.html
+          grep -q 'Create a digital tag' /tmp/demo.html
+      - run: npm run demo:build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run demo:test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Homuway-demo
+          path: out/Homuway.html
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Recovery-screens
+          path: out/demo-*.png
+          if-no-files-found: ignore

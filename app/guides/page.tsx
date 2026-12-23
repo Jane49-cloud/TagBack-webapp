@@ -6,7 +6,7 @@ import { GUIDES } from '@/lib/guides';
 export const metadata: Metadata = {
   title: 'Guides for QR Tags',
   description:
-    'Practical guides on QR dog tags, memory-care ID tags, and private luggage tags with TagBack.',
+    'Practical guides on QR dog tags, memory-care ID tags, and private luggage tags with Homuway.',
 };
 
 export default function GuidesIndexPage() {

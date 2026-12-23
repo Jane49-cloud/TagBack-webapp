@@ -48,7 +48,7 @@ export default async function GuidePage({ params }: Props) {
 
       <div className="card" style={{ marginTop: 24 }}>
         <strong>Ready to protect your belongings?</strong>
-        <span className="muted">Start with one free tag. Upgrade whenever you need more.</span>
+        <span className="muted">Start with one free tag. Keep your contact details private.</span>
         <GetStartedLink className="btn" />
       </div>
 

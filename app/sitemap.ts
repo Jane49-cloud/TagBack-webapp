@@ -3,7 +3,7 @@ import { GUIDES } from '@/lib/guides';
 import { SITE_URL } from '@/lib/config';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPaths = ['', '/pricing', '/guides', '/privacy', '/terms'];
+  const staticPaths = ['', '/demo', '/guides', '/privacy', '/terms'];
 
   return [
     ...staticPaths.map((path) => ({

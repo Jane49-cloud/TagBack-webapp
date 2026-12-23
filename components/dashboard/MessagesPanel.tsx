@@ -27,6 +27,7 @@ export function MessagesPanel({ messages, onChanged, onError }: Props) {
     setBusyId(id);
     try {
       await api(`/tags/messages/${id}/read`, { method: 'PATCH' });
+      window.dispatchEvent(new Event('inbox-change'));
       await onChanged();
     } catch (err) {
       onError(getErrorMessage(err));

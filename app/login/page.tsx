@@ -1,7 +1,6 @@
 'use client';
 
 import { LoadingState } from '@/components/LoadingState';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { FormEvent, Suspense, useState } from 'react';
@@ -58,21 +57,14 @@ function LoginForm() {
 
   return (
     <div className="auth-layout">
-      <aside className="auth-aside">
-        <Image src="/tagback-hero-illustration.png" alt="A woman and dog reunited in a park" fill sizes="(max-width: 760px) 100vw, 48vw" priority />
-        <div className="auth-aside-copy">
-          <span className="auth-kicker"><span/>PRIVATE BY DESIGN</span>
-          <h2>A simple way to help the things you love find their way back.</h2>
-          <p>One free digital tag is ready when you are. Finders scan with their phone camera and send a private message.</p>
-        </div>
-      </aside>
       <section className="auth-panel">
-      <p className="eyebrow">YOUR TAGBACK ACCOUNT</p>
-      <h1>{mode === 'login' ? 'Welcome back' : 'Start with one free tag'}</h1>
+      <div className="auth-fields">
+      <p className="eyebrow">HOMUWAY · {mode === 'login' ? 'SIGN IN' : 'FREE PLAN'}</p>
+      <h1>{mode === 'login' ? 'Welcome back' : 'Create your first tag'}</h1>
       <p className="muted auth-intro">
         {mode === 'login'
           ? 'Welcome back. Manage your tags and messages.'
-          : 'Free to start. Your first tag is included on the free plan.'}
+          : 'Your first digital tag is free. Create an account to set it up.'}
       </p>
 
       {referral && mode === 'register' && (
@@ -154,6 +146,7 @@ function LoginForm() {
         By creating an account you agree to our <Link href="/terms">Terms</Link> and{' '}
         <Link href="/privacy">Privacy Policy</Link>. Accounts must be created by an adult.
       </p>
+      </div>
       </section>
     </div>
   );

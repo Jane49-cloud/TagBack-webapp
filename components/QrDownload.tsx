@@ -13,7 +13,7 @@ export function QrDownload({ url, fileName }: Props) {
 
   useEffect(() => {
     let active = true;
-    QRCode.toDataURL(url, { width: 512, margin: 2, errorCorrectionLevel: 'M' })
+    QRCode.toDataURL(url, { width: 512, margin: 4, errorCorrectionLevel: 'M' })
       .then((value) => {
         if (active) setDataUrl(value);
       })

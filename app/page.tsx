@@ -1,3 +1,4 @@
+import { commerceEnabled, demoOnly } from '@/lib/config';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
@@ -8,14 +9,14 @@ import { GetStartedLink } from '@/components/GetStartedLink';
 export const metadata: Metadata = {
   title: 'A private way to bring lost things home',
   description:
-    'Stick a TagBack QR tag on anything valuable. Finders message you privately, and your phone number and email stay hidden.',
+    'Create a digital Homuway QR profile for things you care about. Finders can reach you privately without seeing your contact details.',
 };
 
 const STEPS = [
   {
-    title: 'Attach',
+    title: 'Create',
     icon: 'tag',
-    text: 'Put a tag on your dog collar, your child backpack, a suitcase, or your keys.',
+    text: 'Name your item, download its QR code and print it for a collar, luggage label or backpack.',
   },
   {
     title: 'Get found',
@@ -25,7 +26,7 @@ const STEPS = [
   {
     title: 'Get alerted',
     icon: 'message',
-    text: 'You receive the message by email, push notification, and in your dashboard.',
+    text: 'Read the finder’s message in your inbox. Mark the item as recovered when it’s back.',
   },
 ];
 
@@ -56,19 +57,19 @@ const FAQ = [
   },
   {
     q: 'Is my phone number visible?',
-    a: 'No. Finders send you a message through TagBack. Your email address and phone number are never shown on the finder page.',
+    a: 'No. Finders send you a message through Homuway. Your email address and phone number are never shown on the finder page.',
   },
   {
-    q: 'Can I use TagBack for my child?',
-    a: 'Yes. An adult creates the account, then attaches the tag to the child item, such as a backpack or jacket.',
+    q: 'Can I use Homuway for my child?',
+    a: 'Yes. An adult creates the account and a digital QR profile for a backpack, jacket, or other item.',
   },
   {
-    q: 'Is TagBack an emergency service?',
-    a: 'No. In an emergency, call your local emergency number first. TagBack helps people reach you after something is lost.',
+    q: 'Is Homuway an emergency service?',
+    a: 'No. In an emergency, call your local emergency number first. Homuway helps people reach you after something is lost.',
   },
   {
-    q: 'Can I cancel Premium at any time?',
-    a: 'Yes. Cancel from the billing page on the website, or in Google Play or the App Store if you subscribed in the app.',
+    q: 'How do I reuse my tag?',
+    a: 'Once you have your item back, mark it as recovered. Lost Mode turns off and the same QR code works again.',
   },
 ];
 
@@ -76,30 +77,30 @@ export default function HomePage() {
   return (
     <>
       <section className="hero hero-visual">
-        <Image className="hero-image" src="/tagback-hero-illustration.png" alt="A woman reunited with her dog in a park, with a phone, travel bag and QR tag" width={1536} height={1024} priority />
         <div className="hero-copy">
-        <p className="eyebrow"><span className="eyebrow-dot"/> A little peace of mind, wherever life goes</p>
-        <h1>Lost something? Make it easy to find its way back.</h1>
-        <p className="lead">
-          Give the things you care about a private way home. Add a digital QR tag to a pet, bag,
-          backpack or keys. A finder scans it with their camera and sends you a message without seeing
-          your phone number or email.
-        </p>
-        <div className="hero-actions">
-          <GetStartedLink />
-          <Link className="btn btn-secondary" href="/demo">See how recovery works</Link>
+          <p className="eyebrow"><span className="eyebrow-dot"/> A private way home for what matters</p>
+          <h1>One scan closer <span>to home.</span></h1>
+          <p className="lead">
+            Give a pet or everyday essential its own digital QR profile. When someone finds it,
+            one quick scan lets them send you a message—without exposing your phone number or email.
+          </p>
+          <div className="hero-actions">
+            <GetStartedLink />
+            <Link className="btn btn-secondary" href="#how">How it works</Link>
+          </div>
+          <p className="muted small">{demoOnly ? 'Try both sides of a recovery. No account or download needed.' : 'Your first profile is free. Finders need no app and no account.'}</p>
         </div>
-        <p className="muted small">Start free with 1 active tag. No app or account is needed for the finder.</p>
-        </div>
-        <div className="finder-preview" aria-label="Preview of a private TagBack finder page">
-          <div className="finder-preview-top"><span className="preview-brand"><Image src="/tagback.svg" width={23} height={23} alt=""/> TagBack</span><span className="preview-secure"><span/>Private page</span></div>
-          <div className="preview-tag"><LineIcon name="paw"/><div><strong>Buddy</strong><span>Family pet · QR tag</span></div><span className="preview-online"/></div>
-          <div className="preview-message"><span>FINDER MESSAGE</span><p>“I found Buddy near the park entrance. He’s safe with me.”</p></div>
-          <div className="preview-reply"><LineIcon name="message"/> Your contact details stay private.</div>
+        <div className="hero-art">
+          <Image className="hero-image" src="/homuway-hero-illustration.png" alt="A woman and her dog enjoying a walk together" width={1536} height={1024} priority />
+          <div className="hero-art-caption">
+            <span className="hero-art-icon"><LineIcon name="scan" /></span>
+            <span><strong>One scan. A private message.</strong><small>Simple for the finder. Reassuring for you.</small></span>
+            <span className="hero-art-dot" aria-hidden="true" />
+          </div>
         </div>
       </section>
 
-      <section className="section">
+      <section id="how" className="section">
         <p className="eyebrow">A simpler way to reconnect</p>
         <h2>From scan to safe return in three steps</h2>
         <div className="grid-3 steps">
@@ -132,15 +133,15 @@ export default function HomePage() {
         <div className="card card-featured">
           <p className="eyebrow">Designed around privacy</p>
           <h2>A helpful finder never needs your personal details.</h2>
-          <p className="muted">TagBack routes the conversation through a private message page. You decide what to share and when.</p>
+          <p className="muted">Homuway routes the conversation through a private message page. You decide what to share and when.</p>
           <Link href="/privacy">Explore how privacy works</Link>
         </div>
       </section>
 
-      <section className="section">
-        <p className="eyebrow">Start small. Add more when you need them.</p>
+      {commerceEnabled && <section className="section">
+        <p className="eyebrow">Plans</p>
         <h2>Try one tag free, then choose what fits</h2>
-        <div className="grid-3">
+        <div className="grid-2">
           <div className="card">
             <strong>Free</strong>
             <span className="price">$0</span>
@@ -156,7 +157,7 @@ export default function HomePage() {
         <p>
           <Link href="/pricing">See full pricing</Link>
         </p>
-      </section>
+      </section>}
 
       <section className="section closing-cta">
         <h2>Give the things you love a way back.</h2>

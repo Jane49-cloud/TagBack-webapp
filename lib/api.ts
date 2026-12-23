@@ -41,23 +41,33 @@ function extractErrorMessage(data: unknown): string {
 }
 
 export async function api<T>(path: string, options: RequestOptions = {}): Promise<T> {
-  let res: Response;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15_000);
   try {
-    res = await fetch(`${API_URL}${path}`, {
+    const res = await fetch(`${API_URL}${path}`, {
+      signal: controller.signal,
       method: options.method ?? 'GET',
       credentials: options.anonymous ? 'omit' : 'include',
       headers: options.body !== undefined ? { 'Content-Type': 'application/json' } : undefined,
       body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
     });
-  } catch {
-    throw new ApiError('Unable to reach TagBack servers. Check your connection.', 0);
+    const body = await res.text();
+    let data: unknown;
+    try {
+      data = JSON.parse(body);
+    } catch {
+      if (!res.ok) throw new ApiError('Request failed. Please try again.', res.status);
+      if (res.status !== 204) throw new ApiError('Unexpected server response. Please try again.', 502);
+    }
+    if (!res.ok) throw new ApiError(extractErrorMessage(data), res.status);
+    return data as T;
+  } catch (err) {
+    if (err instanceof ApiError) throw err;
+    if (controller.signal.aborted) throw new ApiError('Request timed out. Please try again.', 408);
+    throw new ApiError('Unable to reach Homuway servers. Check your connection.', 0);
+  } finally {
+    clearTimeout(timeout);
   }
-
-  const data: unknown = await res.json().catch(() => null);
-  if (!res.ok) {
-    throw new ApiError(extractErrorMessage(data), res.status);
-  }
-  return data as T;
 }
 
 export function getErrorMessage(err: unknown, fallback = 'Something went wrong'): string {

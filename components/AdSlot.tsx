@@ -1,5 +1,6 @@
 'use client';
 
+import { commerceEnabled } from '@/lib/config';
 import { useEffect, useRef } from 'react';
 import Script from 'next/script';
 import { ADSENSE_CLIENT_ID, ADSENSE_SLOT_ID } from '@/lib/config';
@@ -18,7 +19,7 @@ interface Props {
 export function AdSlot({ show = true }: Props) {
   const pushed = useRef(false);
   const { me, loading } = useMe();
-  const enabled = Boolean(show && !loading && me?.plan !== 'premium' && ADSENSE_CLIENT_ID && ADSENSE_SLOT_ID);
+  const enabled = Boolean(commerceEnabled && show && !loading && me?.plan !== 'premium' && ADSENSE_CLIENT_ID && ADSENSE_SLOT_ID);
 
   useEffect(() => {
     if (!enabled || pushed.current) return;

@@ -105,7 +105,7 @@ export function TagCard({ tag, onChanged, onError }: Props) {
 
       {isLive && (
         <div className="tag-live">
-          <QrDownload url={finderUrl} fileName={`tagback-${tag.code}.png`} />
+          <QrDownload url={finderUrl} fileName={`homuway-${tag.code}.png`} />
           <div className="stack-tight">
             <span className="small">
               Finder link:{' '}
@@ -119,7 +119,7 @@ export function TagCard({ tag, onChanged, onError }: Props) {
                 disabled={busy}
                 onClick={toggleLost}
               >
-                {isLost ? 'Mark as found' : 'Mark as LOST'}
+                {isLost ? 'Mark as recovered' : 'Mark as LOST'}
               </button>
               <button className="btn btn-secondary" onClick={() => setEditing(!editing)}>
                 {editing ? 'Close editor' : 'Edit details'}

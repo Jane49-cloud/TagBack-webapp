@@ -1,6 +1,15 @@
 /** Prevents open redirects: only allow relative paths inside this site */
 export function safeNext(value: string | null): string {
-  if (value && value.startsWith('/') && !value.startsWith('//')) return value;
+  if (!value?.startsWith('/') || value.startsWith('//')) return '/dashboard';
+  const origin = 'https://homuway.invalid';
+  try {
+    const destination = new URL(value, origin);
+    if (destination.origin === origin && !destination.pathname.startsWith('//')) {
+      return destination.pathname + destination.search + destination.hash;
+    }
+  } catch {
+    // Ignore invalid return paths from stale or malformed links.
+  }
   return '/dashboard';
 }
 

@@ -1,30 +1,32 @@
 'use client';
 
+import { demoOnly } from './config';
 import { useCallback, useEffect, useState } from 'react';
 import { ApiError, api } from './api';
 import type { Me } from './types';
 
 export function useMe() {
   const [me, setMe] = useState<Me | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [unavailable, setUnavailable] = useState(false);
+  const [loading, setLoading] = useState(!demoOnly);
 
   const refresh = useCallback(async () => {
     try {
       const data = await api<Me>('/auth/me');
       setMe(data);
+      setUnavailable(false);
     } catch (err) {
-      setMe(null);
-      if (!(err instanceof ApiError && err.status === 401)) {
-        console.warn('Could not load account:', err);
-      }
+      const unauthorized = err instanceof ApiError && err.status === 401;
+      setUnavailable(!unauthorized);
+      if (unauthorized) setMe(null);
     } finally {
       setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    void refresh();
+    if (!demoOnly) void refresh();
   }, [refresh]);
 
-  return { me, loading, refresh };
+  return { me, loading, unavailable, refresh };
 }

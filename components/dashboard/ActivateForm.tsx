@@ -46,7 +46,7 @@ export function ActivateForm({ plan, onActivated }: Props) {
     <form className="card stack" onSubmit={submit}>
       <p className="muted small">
         {plan === 'free'
-          ? 'Free plan: 1 active tag. Upgrade for unlimited tags.'
+          ? 'One active tag is included. You can edit its details at any time.'
           : 'Premium: unlimited active tags.'}
       </p>
 

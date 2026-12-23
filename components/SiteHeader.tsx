@@ -1,9 +1,11 @@
 'use client';
 
+import { commerceEnabled, demoOnly } from '@/lib/config';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '@/lib/api';
 import { useMe } from '@/lib/useMe';
 import type { FinderMessage } from '@/lib/types';
@@ -23,13 +25,38 @@ function DrawerIcon({ name }: { name: DrawerIconName }) {
 }
 
 export function SiteHeader() {
-  const { me, loading } = useMe();
+  const path = usePathname();
+  if (path.startsWith('/t/')) {
+    // A QR scan must not start an account lookup or inbox polling.
+    return <header className="site-header">
+      <div className="nav-shell">
+        <Link href="/" prefetch={false} className="brand" aria-label="Homuway home">
+          <Image src="/homuway.svg" width={38} height={38} alt="" />
+          <span>Homuway</span>
+        </Link>
+      </div>
+    </header>;
+  }
+  return <AccountHeader />;
+}
+
+function AccountHeader() {
+  const { me, loading, unavailable } = useMe();
   const [menuOpen, setMenuOpen] = useState(false);
+  const drawer = useRef<HTMLDialogElement>(null);
+  const [logoutFailed, setLogoutFailed] = useState(false);
   const [messagesOpen, setMessagesOpen] = useState(false);
   const [messages, setMessages] = useState<FinderMessage[]>([]);
   const [messagesLoading, setMessagesLoading] = useState(false);
   const [messageError, setMessageError] = useState('');
   const unreadCount = messages.filter((message) => !message.read_at).length;
+
+  useEffect(() => {
+    if (!messagesOpen) return;
+    const dialog = drawer.current;
+    dialog?.showModal();
+    return () => dialog?.close();
+  }, [messagesOpen]);
 
   const loadMessages = useCallback(async () => {
     if (!me) return;
@@ -45,13 +72,23 @@ export function SiteHeader() {
   }, [me]);
 
   useEffect(() => {
-    if (me) void loadMessages();
-    else setMessages([]);
+    if (!me) { setMessages([]); return; }
+    const refresh = () => { if (!document.hidden) void loadMessages(); };
+    refresh();
+    const timer = window.setInterval(refresh, 30000);
+    window.addEventListener('focus', refresh);
+    window.addEventListener('inbox-change', refresh);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener('focus', refresh);
+      window.removeEventListener('inbox-change', refresh);
+    };
   }, [me, loadMessages]);
 
   async function markMessageRead(id: number) {
     try {
       await api(`/tags/messages/${id}/read`, { method: 'PATCH' });
+      window.dispatchEvent(new Event('drawer-read'));
       setMessages((current) => current.map((message) => message.id === id
         ? { ...message, read_at: new Date().toISOString() }
         : message));
@@ -61,16 +98,21 @@ export function SiteHeader() {
   }
 
   async function logout() {
-    await api('/auth/logout', { method: 'POST' }).catch(() => undefined);
-    window.location.href = '/';
+    setLogoutFailed(false);
+    try {
+      await api('/auth/logout', { method: 'POST' });
+      window.location.href = '/';
+    } catch {
+      setLogoutFailed(true);
+    }
   }
 
   return (
     <header className="site-header">
       <div className="nav-shell">
-        <Link href="/" className="brand" aria-label="TagBack home" onClick={() => setMenuOpen(false)}>
-          <Image src="/tagback.svg" width={38} height={38} alt="" />
-          <span>TagBack</span>
+        <Link href="/" className="brand" aria-label="Homuway home" onClick={() => setMenuOpen(false)}>
+          <Image src="/homuway.svg" width={38} height={38} alt="" />
+          <span>Homuway</span>
         </Link>
         {!loading && me && <button className="message-trigger" type="button" aria-label={`Open messages${unreadCount ? `, ${unreadCount} unread` : ''}`} aria-expanded={messagesOpen} onClick={() => { setMessagesOpen(true); void loadMessages(); }}>
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 5.5h16v13H4z"/><path d="m4.5 7 7.5 6 7.5-6"/></svg>
@@ -89,25 +131,32 @@ export function SiteHeader() {
           </svg>
         </button>
         <nav id="primary-navigation" aria-label="Main navigation" className={`nav-links${menuOpen ? ' nav-links-open' : ''}`}>
-          <div className="drawer-heading"><span>Explore TagBack</span><button type="button" aria-label="Close navigation menu" onClick={() => setMenuOpen(false)}>×</button></div>
+          <div className="drawer-heading"><span>Explore Homuway</span><button type="button" aria-label="Close navigation menu" onClick={() => setMenuOpen(false)}>×</button></div>
           <Link href="/guides" onClick={() => setMenuOpen(false)}><span className="drawer-icon"><DrawerIcon name="guide" /></span>Guides</Link>
-          <Link href="/pricing" onClick={() => setMenuOpen(false)}><span className="drawer-icon"><DrawerIcon name="pricing" /></span>Pricing</Link>
+          {commerceEnabled ? <Link href="/pricing" onClick={() => setMenuOpen(false)}><span className="drawer-icon"><DrawerIcon name="pricing" /></span>Pricing</Link> : <Link href="/demo" onClick={() => setMenuOpen(false)}>Try the demo</Link>}
           {!loading && me && <>
             <Link href="/dashboard" onClick={() => setMenuOpen(false)}><span className="drawer-icon"><DrawerIcon name="home" /></span>My tags</Link>
             <Link href="/dashboard#messages" onClick={() => setMenuOpen(false)}><span className="drawer-icon"><DrawerIcon name="messages" /></span>Messages</Link>
             <Link href="/account" onClick={() => setMenuOpen(false)}><span className="drawer-icon"><DrawerIcon name="account" /></span>Account</Link>
             <button type="button" className="link-button nav-logout" onClick={logout}><span className="drawer-icon"><DrawerIcon name="logout" /></span>Log out</button>
+            {logoutFailed && <span role="alert">Sign-out failed. Please retry.</span>}
           </>}
-          {!loading && !me && <Link className="btn btn-small nav-login" href="/login" onClick={() => setMenuOpen(false)}>Log in <span aria-hidden="true">→</span></Link>}
+          {!demoOnly && !unavailable && !loading && !me && <Link className="btn btn-small nav-login" href="/login" onClick={() => setMenuOpen(false)}>Log in <span aria-hidden="true">→</span></Link>}
         </nav>
       </div>
       {menuOpen && <button type="button" className="nav-scrim" aria-label="Close navigation menu" onClick={() => setMenuOpen(false)} />}
       {messagesOpen && <>
-        <button type="button" className="message-scrim" aria-label="Close messages" onClick={() => setMessagesOpen(false)} />
-        <aside className="message-drawer" role="dialog" aria-modal="true" aria-labelledby="message-drawer-title">
-          <div className="message-drawer-head"><div><p className="eyebrow">TAGBACK INBOX</p><h2 id="message-drawer-title">Messages {unreadCount > 0 && <span className="message-count-inline">{unreadCount} new</span>}</h2></div><button type="button" aria-label="Close messages" onClick={() => setMessagesOpen(false)}>×</button></div>
+        <dialog className="message-drawer" ref={drawer} aria-labelledby="message-drawer-title"
+          onCancel={() => setMessagesOpen(false)}
+          onClick={event => {
+            if (event.target === event.currentTarget && event.clientX < event.currentTarget.getBoundingClientRect().left) {
+              setMessagesOpen(false);
+            }
+          }}>
+          <div className="message-drawer-head"><div><p className="eyebrow">HOMUWAY INBOX</p><h2 id="message-drawer-title">Messages {unreadCount > 0 && <span className="message-count-inline">{unreadCount} new</span>}</h2></div><button type="button" aria-label="Close messages" onClick={() => setMessagesOpen(false)}>×</button></div>
           {messageError && <p className="message-error" role="alert">{messageError}</p>}
           {messagesLoading && messages.length === 0 ? <div className="message-loading" role="status">Loading your messages…</div>
+            : messageError && !messages.length ? <button className="btn" onClick={loadMessages}>Retry loading messages</button>
             : messages.length === 0 ? <div className="message-empty"><span className="message-empty-icon"><DrawerIcon name="messages" /></span><strong>Your inbox is clear</strong><p>Messages from people who find your tagged items will appear here.</p></div>
             : <div className="message-list">{messages.map((message) => <article key={message.id} className={`message-item${message.read_at ? '' : ' message-item-unread'}`}>
               <div className="message-meta"><strong>{message.label || message.code}</strong><time dateTime={message.created_at}>{new Date(message.created_at).toLocaleString()}</time></div>
@@ -116,7 +165,7 @@ export function SiteHeader() {
               {!message.read_at && <button className="message-read" type="button" onClick={() => void markMessageRead(message.id)}>Mark as read</button>}
             </article>)}</div>}
           <Link className="message-all" href="/dashboard#messages" onClick={() => setMessagesOpen(false)}>View all in dashboard <span aria-hidden="true">→</span></Link>
-        </aside>
+        </dialog>
       </>}
     </header>
   );
