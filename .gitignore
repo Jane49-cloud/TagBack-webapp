@@ -16,3 +16,5 @@ next-env.d.ts
 
 *.apk
 *.apk.idsig
+# Signed Android preview served by the homepage on Git-based deployments.
+!/public/downloads/homuway.apk

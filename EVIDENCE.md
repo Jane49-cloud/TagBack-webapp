@@ -67,7 +67,7 @@ Production forwards account, tag and finder requests through the website so that
 
 ## Android preview download
 
-Visitors can download the Android preview from the homepage. The build checks for a nonempty `public/downloads/homuway.apk` and derives the displayed size from that file. This keeps the web demo usable when a source-only deployment omits the binary. The download response specifies the APK media type and attachment filename.
+The first Git deployment omitted the Android preview because the APK ignore rule matched the public download. A single path exception now includes the signed homepage download while keeping other APKs excluded. The build checks for a nonempty `public/downloads/homuway.apk` and derives the displayed size from that file. This keeps the web demo usable when a source-only deployment omits the binary. The main homepage actions and navigation menu both link to the file so visitors can find it from the login page too. The download response specifies the APK media type and attachment filename.
 
 Local checks covered production HTML with and without the file, the generated route headers, package alignment, ZIP integrity and Android v2/v3 signature verification. The preview uses a production Hermes bundle with cached native Android dependencies. Device installation and the deployed download still need verification.
 

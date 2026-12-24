@@ -2,6 +2,7 @@
 
 import { commerceEnabled, demoOnly } from '@/lib/config';
 import Image from 'next/image';
+import { Download } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
@@ -132,6 +133,11 @@ function AccountHeader() {
         </button>
         <nav id="primary-navigation" aria-label="Main navigation" className={`nav-links${menuOpen ? ' nav-links-open' : ''}`}>
           <div className="drawer-heading"><span>Explore Homuway</span><button type="button" aria-label="Close navigation menu" onClick={() => setMenuOpen(false)}>×</button></div>
+          {process.env.HOMUWAY_APK_MB && (
+            <a href="/downloads/homuway.apk" download="Homuway.apk" onClick={() => setMenuOpen(false)}>
+              <span className="drawer-icon"><Download size={18} aria-hidden="true" /></span>Android app
+            </a>
+          )}
           <Link href="/guides" onClick={() => setMenuOpen(false)}><span className="drawer-icon"><DrawerIcon name="guide" /></span>Guides</Link>
           {commerceEnabled ? <Link href="/pricing" onClick={() => setMenuOpen(false)}><span className="drawer-icon"><DrawerIcon name="pricing" /></span>Pricing</Link> : <Link href="/demo" onClick={() => setMenuOpen(false)}>Try the demo</Link>}
           {!loading && me && <>

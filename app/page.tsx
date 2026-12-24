@@ -88,16 +88,18 @@ export default function HomePage() {
           </p>
           <div className="hero-actions">
             <GetStartedLink />
-            <Link className="btn btn-secondary" href="#how">How it works</Link>
+            {apkSize && (
+              <a className="android-download" href="/downloads/homuway.apk" download="Homuway.apk">
+                <Download size={22} aria-hidden="true" />
+                <span>Download for Android</span>
+                <small>Preview APK · {apkSize} MB · Android 7+</small>
+              </a>
+            )}
           </div>
-          <p className="muted small">{demoOnly ? 'Try both sides of a recovery. No account or download needed.' : 'Your first profile is free. Finders need no app and no account.'}</p>
-          {apkSize && (
-            <a className="android-download" href="/downloads/homuway.apk" download="Homuway.apk">
-              <Download size={20} aria-hidden="true" />
-              <span>Download for Android</span>
-              <small>Preview APK · {apkSize} MB · Android 7+</small>
-            </a>
-          )}
+          <p className="muted small">
+            {demoOnly ? 'Try both sides of a recovery. No account or download needed.' : 'Your first profile is free. Finders need no app and no account.'}{' '}
+            <Link href="#how">How it works</Link>
+          </p>
         </div>
         <div className="hero-art">
           <Image className="hero-image" src="/homuway-hero-illustration.png" alt="A woman and her dog enjoying a walk together" width={1536} height={1024} priority />

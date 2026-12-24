@@ -1518,8 +1518,14 @@ body { color:var(--text); }
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 3px 12px;
-  margin-top: 16px;
-  padding: 10px 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  align-self: stretch;
+  justify-content: center;
+  padding: 9px 16px;
+  border: 1px solid #559f80;
+  border-radius: 14px;
+  background: #102f29;
   text-align: left;
   color: #86efb3;
   font-weight: 700;
