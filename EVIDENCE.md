@@ -64,3 +64,13 @@ The illustrated video describes the scenario. The offline release is a simulatio
 ## Vercel frontend preparation
 
 Production forwards account, tag and finder requests through the website so that browser sessions use the website origin. Preview builds default to the demo to keep them separate from production data. Three new tests check production rewrites, preview isolation and local configuration. All ten web tests passed. A local production build with simulated Vercel variables confirmed the connected homepage, stable site origin and route manifest. Live API connectivity and the hosted deployment remain unverified.
+
+## Android preview download
+
+Visitors can download the Android preview from the homepage. The build checks for a nonempty `public/downloads/homuway.apk` and derives the displayed size from that file. This keeps the web demo usable when a source-only deployment omits the binary. The download response specifies the APK media type and attachment filename.
+
+Local checks covered production HTML with and without the file, the generated route headers, package alignment, ZIP integrity and Android v2/v3 signature verification. The preview uses a production Hermes bundle with cached native Android dependencies. Device installation and the deployed download still need verification.
+
+## Homepage heading spacing
+
+The negative margin on section labels pulled headings over the text above them. Centering both lines and reserving 10–14 pixels between them keeps wrapped labels clear of their headings on phones and desktops.

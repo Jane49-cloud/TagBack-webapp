@@ -1,3 +1,4 @@
+import { Download } from 'lucide-react';
 import { commerceEnabled, demoOnly } from '@/lib/config';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
@@ -74,6 +75,7 @@ const FAQ = [
 ];
 
 export default function HomePage() {
+  const apkSize = process.env.HOMUWAY_APK_MB;
   return (
     <>
       <section className="hero hero-visual">
@@ -89,6 +91,13 @@ export default function HomePage() {
             <Link className="btn btn-secondary" href="#how">How it works</Link>
           </div>
           <p className="muted small">{demoOnly ? 'Try both sides of a recovery. No account or download needed.' : 'Your first profile is free. Finders need no app and no account.'}</p>
+          {apkSize && (
+            <a className="android-download" href="/downloads/homuway.apk" download="Homuway.apk">
+              <Download size={20} aria-hidden="true" />
+              <span>Download for Android</span>
+              <small>Preview APK · {apkSize} MB · Android 7+</small>
+            </a>
+          )}
         </div>
         <div className="hero-art">
           <Image className="hero-image" src="/homuway-hero-illustration.png" alt="A woman and her dog enjoying a walk together" width={1536} height={1024} priority />

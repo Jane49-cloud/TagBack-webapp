@@ -39,3 +39,11 @@ test('explicit site and API settings preserve local development', async t => {
   assert.deepEqual(await c.redirects(), []);
   assert.deepEqual(await c.rewrites(), []);
 });
+
+test('Android preview downloads as an APK attachment', async t => {
+  const c = await config(t, {});
+  const route = (await c.headers()).find(entry => entry.source === '/downloads/homuway.apk');
+  const headers = Object.fromEntries(route.headers.map(({ key, value }) => [key, value]));
+  assert.equal(headers['Content-Type'], 'application/vnd.android.package-archive');
+  assert.equal(headers['Content-Disposition'], 'attachment; filename="Homuway.apk"');
+});

@@ -1203,7 +1203,13 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,
 .step-card { position:relative; }
 .step-card>strong,.use-case-card>strong { font-size:19px; }
 .use-case-card .muted,.step-card .muted { line-height:1.55; }
-.section > .eyebrow { margin-bottom:-14px;color:#73eba0; }
+.section > .eyebrow {
+  margin: 0 auto clamp(10px, 1vw, 14px);
+  color: #73eba0;
+  text-align: center;
+  text-wrap: balance;
+  line-height: 1.4;
+}
 .section > h2 { max-width:26ch;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.12;letter-spacing:-.03em; }
 .reassurance .card { position:relative;overflow:hidden;padding:clamp(26px,5vw,54px); }
 .reassurance .card::after { content:'↗';position:absolute;right:clamp(24px,5vw,58px);top:50%;transform:translateY(-50%);width:88px;height:88px;display:grid;place-items:center;border-radius:28px;background:#17392f;color:#73eba0;font-size:46px; }
@@ -1285,7 +1291,6 @@ body { color:var(--text); }
   .hero-visual .hero-actions { display:grid;grid-template-columns:1fr; }
   .hero-visual .hero-actions .btn { min-height:52px; }
   .finder-preview { text-align:left; }
-  .section > .eyebrow,.section > h2 { text-align:center;margin-left:auto;margin-right:auto; }
   .feature-icon-tile { width:54px;height:54px;border-radius:18px; }
   .feature-icon { width:27px;height:27px; }
   .nav-toggle svg { width:24px;height:24px; }
@@ -1507,3 +1512,20 @@ body { color:var(--text); }
   .recovery-dashboard .tag-live {display:flex;flex-direction:column;align-items:stretch}
   .recovery-dashboard .qr-box {align-items:center}
 }
+
+.android-download {
+  display: inline-grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 3px 12px;
+  margin-top: 16px;
+  padding: 10px 0;
+  text-align: left;
+  color: #86efb3;
+  font-weight: 700;
+  text-decoration: none;
+}
+.android-download svg { grid-row: span 2; }
+.android-download small { color: #bac6de; font-weight: 500; font-size: 13px; }
+.android-download:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.android-download:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }

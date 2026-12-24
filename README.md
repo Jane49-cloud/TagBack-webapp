@@ -42,3 +42,7 @@ Run `npm test`, `npm run lint`, `npm run build`, `npm run typecheck`, `npm run d
 The public project covers the customer frontend. Subscription billing and ads are deferred. The demo can be repeated without a paid account.
 
 [Evidence pack](EVIDENCE.md) · [Contributor guide](AGENTS.md) · [Asset credits](ASSET-CREDITS.md)
+
+### Android preview
+
+Place the signed, device-tested Android 7+ preview at `public/downloads/homuway.apk` before building. Keep signing material outside the website. APK files are ignored by Git, so a Git-only deployment hides the download. For a direct deployment, run `npx vercel --prod` from this directory and select the existing web project. Check that `/downloads/homuway.apk` returns the APK and compare its SHA-256 digest with the local file before sharing. Repeat the upload for each deployment that should include the preview.

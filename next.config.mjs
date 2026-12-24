@@ -1,5 +1,8 @@
+import { statSync } from 'node:fs';
 import { PHASE_DEVELOPMENT_SERVER } from 'next/constants.js';
 
+// Compute this at build time so deployments without the binary have no dead link.
+const apk = statSync('public/downloads/homuway.apk', { throwIfNoEntry: false });
 const production = process.env.VERCEL_ENV === 'production';
 const apiUrl = process.env.NEXT_PUBLIC_API_URL?.trim().replace(/\/+$/, '') ||
   (production ? '/api' : '');
@@ -18,7 +21,10 @@ const nextConfig = (phase) => ({
   // Keep dev output separate so a production build cannot invalidate a running dev server.
   distDir: phase === PHASE_DEVELOPMENT_SERVER ? '.next-dev' : '.next',
   // Use the same resolved values in client code, redirects and static QR metadata.
-  env: { NEXT_PUBLIC_API_URL: apiUrl, NEXT_PUBLIC_SITE_URL: siteUrl },
+  env: {
+    NEXT_PUBLIC_API_URL: apiUrl, NEXT_PUBLIC_SITE_URL: siteUrl,
+    HOMUWAY_APK_MB: apk?.isFile() && apk.size ? String(Math.ceil(apk.size / 1_000_000)) : '',
+  },
   reactStrictMode: true,
   poweredByHeader: false,
   async rewrites() {
@@ -42,6 +48,14 @@ const nextConfig = (phase) => ({
   },
   async headers() {
     return [
+      {
+        source: '/downloads/homuway.apk',
+        headers: [
+          { key: 'Content-Type', value: 'application/vnd.android.package-archive' },
+          { key: 'Content-Disposition', value: 'attachment; filename="Homuway.apk"' },
+          { key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' },
+        ],
+      },
       {
         source: '/t/:code',
         headers: [
